@@ -3,282 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d12">
-  <meta name="description" content="A small, interactive birthday surprise for Prionty Apu.">
-  <title>A little surprise for Prionty Apu</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090d12'/%3E%3Cpath fill='%23f0d98a' d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="stylesheet" href="assets/css/phase-two.css?v=2.3">
-  <link rel="stylesheet" href="assets/css/heart-gate.css?v=3.0">
-  <script defer src="assets/js/config.js?v=3.0"></script>
-  <script defer src="assets/js/particles.js?v=2.1"></script>
-  <script defer src="assets/js/binary-portrait.js?v=2.1"></script>
-  <script defer src="assets/js/celebration.js?v=2.1"></script>
-  <script defer src="assets/js/heart-gate.js?v=3.0"></script>
-  <script defer src="assets/js/main.js?v=3.0"></script>
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="A White Rose, An Untold Story. A birthday experience for Moumita.">
+  <title>Moumita — A White Rose, An Untold Story</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='24' fill='%23080808'/%3E%3Cpath fill='none' stroke='%23D4C4A0' stroke-width='2' d='M24 36c0-10-4-12-7-15-6-7 7-13 8-6 5-7 13 2 4 7-4 2-5 8-5 14m1-6c4-7 8-3 8-3-2 4-4 5-8 5m-2-2c-4-7-8-3-8-3 2 4 4 5 8 5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
-  <canvas class="universe" id="universe" aria-hidden="true"></canvas>
-  <canvas class="matrix-canvas" id="matrix-canvas" aria-hidden="true"></canvas>
-  <canvas class="celebration-canvas" id="celebration-canvas" aria-hidden="true"></canvas>
-  <div class="page-noise" aria-hidden="true"></div>
-  <div class="corner-mark" aria-hidden="true"><span>P</span><i></i><span>03</span></div>
-  <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Celebration sound" aria-pressed="false">Sound off</button>
+<body data-scene="secret">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="rose-mark" viewBox="0 0 48 48"><path d="M24 42c.4-7-.1-15-3-22m2.5 12C20 26 15 25 10 26c2 6 7 9 13.5 8m.5 2c2-6 7-10 13-10-1 7-7 11-13 12M23 23C13 22 9 12 16 8c3-2 6 0 7 2 2-4 7-6 11-3 6 4 2 14-11 16Z"/><path d="M23 10c-3 2-4 5-2 8 3 3 8 0 8-3 0-2-2-3-4-2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13 0 5 6m0-6-5 6" class="muted-icon"/><path d="M3 9v6h4l5 4V5L7 9H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" class="playing-icon"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-4-4 3-3m0 6 3-3"/></symbol>
+  </svg>
 
-  <main class="experience" id="experience">
-    <section class="stage heart-gate is-active" id="stage-heart" aria-labelledby="heart-title">
-      <div class="heart-wave" aria-hidden="true"></div>
-      <div class="heart-content">
-        <svg class="heart-art" viewBox="0 0 400 324" aria-hidden="true" focusable="false">
-          <defs>
-            <path id="heart-outline" d="M200 272C178 255 74 184 74 116C74 78 103 54 136 54C165 54 187 70 200 95C213 70 235 54 264 54C297 54 326 78 326 116C326 184 222 255 200 272Z"/>
-            <radialGradient id="heart-shadow" cx=".46" cy=".3" r=".76">
-              <stop stop-color="#6d4b25"/><stop offset=".55" stop-color="#32261c"/><stop offset="1" stop-color="#13151a"/>
-            </radialGradient>
-            <radialGradient id="heart-light" cx=".49" cy=".44" r=".64">
-              <stop stop-color="#fff2bd"/><stop offset=".5" stop-color="#d7a54d"/><stop offset="1" stop-color="#573620"/>
-            </radialGradient>
-            <radialGradient id="heart-light-edge">
-              <stop offset=".74" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-            </radialGradient>
-            <mask id="heart-light-mask" maskUnits="userSpaceOnUse" x="70" y="50" width="260" height="227">
-              <circle class="heart-light-radius" cx="200" cy="155" r="188" fill="url(#heart-light-edge)"/>
-            </mask>
-            <linearGradient id="heart-metal" x1="0" y1="0" x2=".88" y2="1">
-              <stop stop-color="#f8e8aa"/><stop offset=".3" stop-color="#d4a65b"/><stop offset=".56" stop-color="#8b602f"/><stop offset=".82" stop-color="#e9ca83"/><stop offset="1" stop-color="#89602e"/>
-            </linearGradient>
-            <linearGradient id="heart-lock-face" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#dfbc70"/><stop offset=".55" stop-color="#9c713b"/><stop offset="1" stop-color="#554022"/>
-            </linearGradient>
-            <radialGradient id="heart-aura">
-              <stop stop-color="#e5ae4d" stop-opacity=".24"/><stop offset="1" stop-color="#e5ae4d" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse class="heart-aura" cx="200" cy="151" rx="195" ry="150" fill="url(#heart-aura)"/>
-          <g class="heart-orbit" fill="none" stroke="#d6b36c">
-            <circle cx="200" cy="153" r="141" opacity=".23"/>
-            <circle cx="200" cy="153" r="149" stroke-dasharray="1 7" opacity=".35"/>
-            <path d="M200 0v23m0 260v23M47 153h23m260 0h23" opacity=".46"/>
-            <path d="M200 5l4 5-4 5-4-5zM200 291l4 5-4 5-4-5zM52 153l5-4 5 4-5 4zM338 153l5-4 5 4-5 4z" fill="#d6b36c"/>
-          </g>
-          <g class="heart-beat">
-            <use href="#heart-outline" fill="url(#heart-shadow)" stroke="url(#heart-metal)" stroke-width="2"/>
-            <use class="heart-fill-light" href="#heart-outline" fill="url(#heart-light)" mask="url(#heart-light-mask)"/>
-            <use href="#heart-outline" transform="translate(10 8) scale(.95)" fill="none" stroke="#f5d184" stroke-opacity=".32" stroke-width="1"/>
-            <g fill="none" stroke="#edc581" stroke-linecap="round" opacity=".44">
-              <path d="M185 112C156 75 117 73 101 105C87 134 111 172 151 206M215 112C244 75 283 73 299 105C313 134 289 172 249 206"/>
-              <path d="M165 110C148 91 122 92 115 113C108 133 120 151 138 155C151 158 158 148 149 142C143 138 136 144 141 149M235 110C252 91 278 92 285 113C292 133 280 151 262 155C249 158 242 148 251 142C257 138 264 144 259 149"/>
-              <path d="M150 180C158 207 179 218 200 242C221 218 242 207 250 180M181 220C187 217 193 217 200 224C207 217 213 217 219 220"/>
-              <path d="M163 193q9 14 19 17m55-17q-9 14-19 17M200 230l4 5-4 5-4-5z"/>
-            </g>
-          </g>
-          <g class="heart-lock">
-            <g class="heart-shackle" fill="none" stroke-linecap="round">
-              <path d="M181 147v-21a19 19 0 0 1 38 0v21" stroke="#5e4025" stroke-width="10"/>
-              <path d="M181 145v-20a19 19 0 0 1 38 0v20" stroke="url(#heart-metal)" stroke-width="7"/>
-              <path d="M179 127a21 21 0 0 1 35-16" stroke="#fff0b4" stroke-opacity=".79" stroke-width="1.3"/>
-            </g>
-            <rect x="169" y="140" width="62" height="53" rx="8" fill="url(#heart-metal)" stroke="#fae2a2" stroke-width="1"/>
-            <rect x="173" y="144" width="54" height="45" rx="5" fill="url(#heart-lock-face)" stroke="#664727" stroke-width="1"/>
-            <rect x="177" y="148" width="46" height="37" rx="4" fill="none" stroke="#ffe3a1" stroke-opacity=".65"/>
-            <path d="M197 166a4 4 0 1 1 6 0l2 8h-10z" fill="#251d16" stroke="#e6bb69" stroke-width=".8"/>
-            <path d="M185 166l3-3 3 3-3 3zM209 166l3-3 3 3-3 3z" fill="#f7d486" opacity=".75"/>
-          </g>
-          <g id="heart-sparks"></g>
-          <g class="heart-dust" fill="#f2d58a">
-            <circle cx="53" cy="110" r="2"/><circle cx="335" cy="84" r="1.6"/>
-            <circle cx="96" cy="239" r="1.5"/><circle cx="345" cy="196" r="2"/>
-            <circle cx="118" cy="29" r="1.2"/><circle cx="284" cy="273" r="1.6"/>
-            <circle cx="75" cy="183" r="1.3"/><circle cx="308" cy="39" r="1.3"/>
-          </g>
-        </svg>
-        <div class="heart-copy">
-          <div class="heart-entry">
-            <h1 id="heart-title"></h1>
-            <p class="heart-description" id="heart-description" lang="bn"></p>
-            <form class="heart-form" id="heart-form" novalidate>
-              <div class="heart-controls">
-                <input id="heart-passcode" type="text" aria-describedby="heart-hint heart-warning"
-                  autocomplete="off" autocapitalize="none" spellcheck="false">
-                <button class="button button-primary" id="heart-submit" type="submit"></button>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="wordmark">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#rose-mark"/></svg></span>
+        <div><span class="brand-name">Moumita</span><span class="brand-subtitle">A White Rose, An Untold Story</span></div>
+      </div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound">
+        <svg aria-hidden="true"><use href="#sound"/></svg><span>Sound off</span>
+      </button>
+    </header>
+
+    <main id="experience">
+      <section class="scene split secret" id="secret" aria-labelledby="secret-title">
+        <figure class="hero-art" id="hero-art">
+          <img class="bud-photo" src="assets/images/white-rose-bud.jpg" alt="A dewy ivory rosebud in moonlight" fetchpriority="high">
+          <img class="bloom-photo" src="assets/images/white-rose-bloom.jpg" alt="A fully open white rose with dew on its petals" aria-hidden="true">
+          <canvas class="bloom-canvas" aria-hidden="true"></canvas>
+          <span class="art-border" aria-hidden="true"></span>
+          <div class="lock-stamp" aria-hidden="true">
+            <svg viewBox="0 0 48 56">
+              <defs><linearGradient id="silver" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#faf8ed"/><stop offset=".47" stop-color="#a3a5a4"/><stop offset=".75" stop-color="#e8e6dc"/><stop offset="1" stop-color="#767a7d"/></linearGradient></defs>
+              <path class="shackle" d="M15 23v-9a9 9 0 0 1 18 0v9"/>
+              <path class="lock-body" d="M24 51C20 47 6 38 6 29c0-9 11-12 18-4 7-8 18-5 18 4 0 9-14 18-18 22Z"/>
+              <path class="keyhole" d="M23 37a2 2 0 1 1 2 0l1 4h-4z"/>
+            </svg>
+          </div>
+        </figure>
+        <div class="scene-copy gate-copy">
+          <div class="scene-label"><span></span>The Secret Key</div>
+          <div class="gate-entry" id="gate-entry">
+            <h1 id="secret-title" tabindex="-1">Every beautiful<br class="wide-only"> secret has a <em>key.</em></h1>
+            <p class="gate-description" lang="bn">কিছু অনুভূতির দরজা খুলতে একটি বিশেষ চাবিই যথেষ্ট।</p>
+            <form id="gate-form" novalidate>
+              <label for="passcode">Secret passcode</label>
+              <div class="input-wrap">
+                <svg aria-hidden="true"><use href="#key"/></svg>
+                <input id="passcode" type="password" placeholder="Enter the secret passcode" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gate-status">
               </div>
-              <p class="heart-hint" id="heart-hint"></p>
-              <p class="heart-warning" id="heart-warning" lang="bn" role="status"></p>
+              <button type="submit" class="button primary unlock">Unlock the surprise <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <p id="gate-status" lang="bn" role="status"></p>
             </form>
           </div>
-          <div class="heart-success" id="heart-success" hidden>
-            <h2 id="heart-success-title" tabindex="-1"></h2>
-            <p id="heart-success-message" lang="bn"></p>
-            <p class="heart-welcome" id="heart-welcome"></p>
+          <div class="gate-reveal" id="gate-reveal" hidden>
+            <h2 id="unlocked-title" tabindex="-1">Welcome, <em>Moumita.</em></h2>
+            <p lang="bn">তোমার প্রিয় ফুল দিয়েই শুরু হোক আজকের সমস্ত সুন্দর আয়োজন।</p>
+            <button type="button" class="button primary" data-next="welcome">Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="stage loading-stage" id="stage-loading" aria-labelledby="loading-title" hidden aria-hidden="true">
-      <div class="loading-card">
-        <p class="eyebrow"><span class="status-light"></span> A QUIET LITTLE PROCESS</p>
-        <h1 class="terminal-title" id="loading-title">Preparing a moment<span class="cursor">_</span></h1>
-        <div class="terminal-window" aria-live="polite" aria-atomic="false">
-          <div class="terminal-top"><span></span><span></span><span></span><small>surprise.exe</small></div>
-          <ol class="terminal-lines" id="terminal-lines"></ol>
-          <div class="progress-track" role="progressbar" aria-label="Preparing your surprise" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="progress-fill" id="progress-fill"></span>
+      <section class="scene welcome center" id="welcome" aria-labelledby="welcome-title" hidden>
+        <div class="moon" aria-hidden="true"></div>
+        <div class="scene-copy">
+          <div class="scene-label"><span></span>A Day Written in the Stars<span></span></div>
+          <time class="chapter-date" datetime="2027-03-22">22 March 2027</time>
+          <h2 id="welcome-title" tabindex="-1">Happy Birthday,<br><em>Moumita.</em></h2>
+          <div lang="bn" class="verse">
+            <p>পৃথিবীর কাছে আজ হয়তো আর দশটা দিনের মতোই একটি দিন।</p>
+            <p>কিন্তু আমার কাছে দিনটি একটু আলাদা।</p>
+            <p>কারণ আজকের এই দিনেই পৃথিবীতে এসেছিল এমন একজন মানুষ, যার উপস্থিতি আমার কাছে ভীষণ বিশেষ।</p>
           </div>
-          <p class="progress-caption"><span id="progress-caption">INITIALIZING</span><span id="progress-value">00%</span></p>
+          <button type="button" class="button primary" data-next="portrait">Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <p class="loading-footnote">No rush. Some things are worth a moment.</p>
-      </div>
-    </section>
+      </section>
 
-    <section class="stage welcome-stage" id="stage-welcome" aria-labelledby="welcome-title" hidden aria-hidden="true">
-      <div class="welcome-content">
-        <p class="eyebrow reveal-item">A NOTE FROM THE UNIVERSE</p>
-        <p class="date-line reveal-item" id="welcome-date"></p>
-        <span class="ornament reveal-item" aria-hidden="true"><i></i><b>✳</b><i></i></span>
-        <h1 class="welcome-title reveal-item" id="welcome-title"></h1>
-        <div class="welcome-copy">
-          <p class="reveal-item" id="welcome-line-one"></p>
-          <p class="reveal-item" id="welcome-line-two"></p>
-          <p class="reveal-item welcome-emphasis" id="welcome-line-three"></p>
-        </div>
-        <button class="button button-primary reveal-item" id="begin-button" type="button">
-          <span id="begin-label"></span><span class="button-arrow" aria-hidden="true">↗</span>
-        </button>
-        <p class="welcome-caption reveal-item">MADE WITH A LITTLE EXTRA THOUGHT</p>
-      </div>
-      <div class="welcome-coordinate" aria-hidden="true"><span>23° 48′ N</span><i></i><span>03 / 12 / 26</span></div>
-    </section>
-
-    <section class="stage question-stage" id="stage-question" aria-labelledby="question-title" hidden aria-hidden="true">
-      <div class="question-content">
-        <p class="eyebrow">A SMALL QUESTION, PRIONTY APU</p>
-        <span class="question-index" aria-hidden="true">01 <i></i> 03</span>
-        <h1 id="question-title"></h1>
-        <p class="question-subtitle">যেটা মনে হয়, সেটাই বেছে নিন। কোনো ভুল উত্তর নেই।</p>
-        <div class="answer-list" id="answer-list" role="group" aria-label="Choose an answer"></div>
-        <div class="response-panel" id="response-panel" aria-live="polite" aria-atomic="true" hidden>
-          <span class="response-spark" aria-hidden="true">✳</span>
-          <p id="response-copy"></p>
-          <button class="button button-primary" id="continue-button" type="button">
-            <span id="continue-label"></span><span class="button-arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <p class="stage-footnote">YOUR ANSWER JUST CHANGES THE WAY WE GET THERE</p>
-      </div>
-    </section>
-
-    <section class="stage portrait-stage" id="stage-portrait" aria-labelledby="portrait-heading" hidden aria-hidden="true">
-      <div class="portrait-content">
-        <div class="portrait-heading">
-          <p class="eyebrow">A LITTLE DIGITAL MAGIC</p>
-          <h1 id="portrait-heading">A portrait, in <span>0s</span> &amp; <span>1s</span></h1>
-          <p class="portrait-intro">Every little detail found its place.</p>
-        </div>
-        <div class="portrait-frame">
-          <span class="frame-corner frame-top-left" aria-hidden="true"></span>
-          <span class="frame-corner frame-top-right" aria-hidden="true"></span>
-          <canvas id="portrait-canvas" class="portrait-canvas" role="img" aria-label="A portrait of Prionty Apu formed from binary digits"></canvas>
-          <p class="portrait-fallback" id="portrait-fallback" hidden></p>
-          <span class="frame-corner frame-bottom-left" aria-hidden="true"></span>
-          <span class="frame-corner frame-bottom-right" aria-hidden="true"></span>
-        </div>
-        <div class="portrait-message" aria-live="polite">
-          <p class="typed-line" id="typed-line"></p>
-          <p class="birthday-line" id="birthday-line"></p>
-        </div>
-        <div class="portrait-actions">
-          <button class="button button-quiet" id="replay-button" type="button">
-            <span aria-hidden="true">↻</span> <span id="replay-label"></span>
-          </button>
-          <button class="button button-primary" id="portrait-continue-button" type="button" lang="bn" hidden>
-            <span id="portrait-continue-label"></span><span aria-hidden="true">↗</span>
-          </button>
-          <p class="portrait-signoff">WITH WARM WISHES, ALWAYS</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="stage cake-stage" id="stage-cake" aria-labelledby="cake-title" hidden aria-hidden="true">
-      <div class="cake-content">
-        <h1 id="cake-title">Prionty Apu, it's time to make a wish!</h1>
-        <p class="cake-instruction" lang="bn">চোখ বন্ধ করে মনে মনে সুন্দর একটা ইচ্ছা করুন।</p>
-        <div class="cake-scene" role="img" aria-label="A layered birthday cake with three candles">
-          <div class="cake-glow"></div>
-          <div class="cake">
-            <div class="cake-candles" aria-hidden="true">
-              <span class="candle"><i class="candle-flame"></i><i class="candle-smoke"></i></span>
-              <span class="candle"><i class="candle-flame"></i><i class="candle-smoke"></i></span>
-              <span class="candle"><i class="candle-flame"></i><i class="candle-smoke"></i></span>
-            </div>
-            <div class="cake-top"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="cake-layer cake-layer-top"><span></span><span></span><span></span><span></span></div>
-            <div class="cake-layer cake-layer-middle"><span></span><span></span><span></span><span></span></div>
-            <div class="cake-layer cake-layer-bottom"><span></span><span></span><span></span><span></span></div>
-            <div class="cake-plate"><i></i></div>
+      <section class="scene split portrait" id="portrait" aria-labelledby="portrait-title" hidden>
+        <div class="portrait-visual">
+          <div id="portrait-frame">
+            <canvas id="portrait-canvas" role="img" aria-label="Moumita’s portrait drawn with zeros and ones"></canvas>
+            <p id="portrait-status" role="status"></p>
           </div>
-          <div class="cake-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <p class="wish-countdown" id="wish-countdown" lang="bn" role="status" aria-atomic="true"></p>
-        <button class="button button-primary wish-button" id="wish-button" type="button">
-          <span id="wish-button-label"></span><span>✨</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="stage celebration-stage" id="stage-celebration" aria-labelledby="celebration-title" hidden aria-hidden="true">
-      <div class="celebration-content">
-        <span class="celebration-ornament" aria-hidden="true">✦　✧　✦</span>
-        <h1 id="celebration-title">Happy Birthday,<br><span>Prionty Apu!</span></h1>
-        <p class="celebration-date" id="celebration-date"></p>
-        <p class="celebration-message" id="celebration-message" lang="bn"></p>
-        <button class="button button-primary celebration-continue" id="celebration-continue" type="button">
-          <span id="celebration-continue-label"></span><span aria-hidden="true">↗</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="stage letter-stage" id="stage-letter" aria-labelledby="letter-title" hidden aria-hidden="true">
-      <div class="letter-content">
-        <h1 id="letter-title">A Little Note, Just for You.</h1>
-        <div class="envelope-scene" id="envelope-scene">
-          <div class="envelope" aria-hidden="true">
-            <div class="letter-paper"></div>
-            <div class="envelope-back"></div>
-            <div class="envelope-front"></div>
-            <div class="envelope-flap"></div>
-            <div class="wax-seal">P</div>
+        <div class="scene-copy">
+          <h2 id="portrait-title" tabindex="-1">A Portrait <em>Beyond Words.</em></h2>
+          <p>In a world of zeros and ones, some feelings remain beautifully undefined.</p>
+          <p lang="bn">কিছু অনুভূতির অর্থ কোনো কোড দিয়েই লেখা যায় না।</p>
+          <p class="portrait-wish">Happy Birthday, Moumita.</p>
+          <div class="actions">
+            <button type="button" class="button primary" data-next="garden">Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="button quiet" id="replay-portrait" disabled>Replay Animation</button>
           </div>
-          <span class="envelope-particle envelope-particle-one" aria-hidden="true">✧</span>
-          <span class="envelope-particle envelope-particle-two" aria-hidden="true">✦</span>
         </div>
-        <button class="button button-primary open-letter-button" id="open-letter-button" type="button" aria-controls="letter-reveal" aria-expanded="false">
-          <span id="open-letter-label"></span><span aria-hidden="true">✉</span>
-        </button>
-        <article class="letter-reveal" id="letter-reveal" aria-labelledby="letter-heading" hidden>
-          <h2 class="letter-heading" id="letter-heading" lang="bn" tabindex="-1"></h2>
-          <p class="letter-body" id="letter-body" lang="bn"></p>
-          <p class="letter-signoff" id="letter-signoff" lang="bn"></p>
-          <button class="button button-primary" id="letter-continue" type="button" lang="bn">
-            <span id="letter-continue-label"></span><span aria-hidden="true">↗</span>
-          </button>
-        </article>
-      </div>
-    </section>
+      </section>
 
-    <section class="stage ending-stage" id="stage-ending" aria-labelledby="ending-title" hidden aria-hidden="true">
-      <div class="ending-content">
-        <span class="ending-star" aria-hidden="true">✧</span>
-        <h1 id="ending-title">May your happiness always outshine the stars.</h1>
-        <span class="ending-ornament" aria-hidden="true"><i></i>✦<i></i></span>
-        <p class="ending-signoff">Happy Birthday Once Again, Prionty Apu!</p>
-        <button class="button button-primary" id="replay-experience" type="button">
-          <span id="replay-experience-label"></span><span aria-hidden="true">↻</span>
-        </button>
-      </div>
-    </section>
-  </main>
+      <section class="scene garden center" id="garden" aria-labelledby="garden-title" hidden>
+        <div class="scene-copy">
+          <h2 id="garden-title" tabindex="-1">A Garden <em>Just for You.</em></h2>
+          <p>Choose any rose to read its wish.</p>
+          <div class="rose-bed" role="group" aria-label="Five white roses">
+            <button class="rose-choice" type="button" aria-pressed="false" data-rose="0"><span class="rose-image"></span><span>Your Presence</span></button>
+            <button class="rose-choice" type="button" aria-pressed="false" data-rose="1"><span class="rose-image"></span><span>Your Smile</span></button>
+            <button class="rose-choice" type="button" aria-pressed="false" data-rose="2"><span class="rose-image"></span><span>Your Dreams</span></button>
+            <button class="rose-choice" type="button" aria-pressed="false" data-rose="3"><span class="rose-image"></span><span>Your Journey</span></button>
+            <button class="rose-choice" type="button" aria-pressed="false" data-rose="4"><span class="rose-image"></span><span>My Little Wish</span></button>
+          </div>
+          <p class="rose-message" id="rose-message" lang="bn" role="status"></p>
+          <button type="button" class="button primary" data-next="wish">Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section class="scene split wish" id="wish" aria-labelledby="wish-title" hidden>
+        <figure class="cake-art" id="cake-art">
+          <img src="assets/images/birthday-cake.jpg" alt="An ivory birthday cake decorated with white roses and three candles" loading="lazy">
+          <span class="candle candle-one" aria-hidden="true"><i></i></span>
+          <span class="candle candle-two" aria-hidden="true"><i></i></span>
+          <span class="candle candle-three" aria-hidden="true"><i></i></span>
+          <span class="cake-cut" aria-hidden="true"></span>
+        </figure>
+        <div class="scene-copy">
+          <h2 id="wish-title" tabindex="-1">Make a Wish, <em>Moumita.</em></h2>
+          <p lang="bn">চোখ বন্ধ করে মনের সবচেয়ে সুন্দর ইচ্ছাটা ভেবে নাও।</p>
+          <p id="wish-status" role="status"></p>
+          <button type="button" class="button primary" id="wish-button">Make a Wish <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="button primary" id="cut-button" hidden>Cut the cake <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section class="scene celebration center" id="celebration" aria-labelledby="celebration-title" hidden>
+        <div class="scene-copy">
+          <time class="chapter-date" datetime="2027-03-22">22 March 2027</time>
+          <h2 id="celebration-title" tabindex="-1">Happy Birthday,<br><em>Moumita!</em></h2>
+          <div class="verse" lang="bn">
+            <p>তোমার জীবনের প্রতিটি সকাল নতুন সম্ভাবনা নিয়ে আসুক।</p>
+            <p>প্রতিটি স্বপ্ন তার নিজের ঠিকানা খুঁজে পাক।</p>
+            <p>আর তোমার হাসিটা পৃথিবীর সমস্ত সুন্দর মুহূর্তের সাক্ষী হয়ে থাকুক।</p>
+          </div>
+          <button type="button" class="button primary" data-next="roads">Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section class="scene roads center" id="roads" aria-labelledby="roads-title" hidden>
+        <div class="scene-copy">
+          <h2 id="roads-title" tabindex="-1">Two Roads, <em>One Sky.</em></h2>
+          <div class="verse" lang="bn">
+            <p>আমাদের স্বপ্নের ঠিকানা আলাদা হতে পারে। তবু তোমার নিজের পথ বেছে নেওয়ার সাহসটাকে আমি খুব শ্রদ্ধা করি।</p>
+            <p>তোমার প্রতি আমার ভালোবাসার সঙ্গে সেই শ্রদ্ধাটুকুও থাকবে। তুমি তোমার মতো করে এগিয়ে যাও। সেই পথ তোমাকে আনন্দ দিক, এই আমার চাওয়া।</p>
+            <p>শুভ জন্মদিন, মৌমিতা।</p>
+          </div>
+          <button type="button" class="button quiet" id="restart">Replay the story</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="edition"><time datetime="2027-03-22">22 March 2027</time><span>Dhaka time</span></div>
+      <nav aria-label="Story chapters"><ol class="chapters">
+        <li><button type="button" data-chapter="secret" aria-current="step">Secret Key</button></li>
+        <li><button type="button" data-chapter="welcome" disabled>Welcome</button></li>
+        <li><button type="button" data-chapter="portrait" disabled>Portrait</button></li>
+        <li><button type="button" data-chapter="garden" disabled>Garden</button></li>
+        <li><button type="button" data-chapter="wish" disabled>Wish</button></li>
+        <li><button type="button" data-chapter="celebration" disabled>Celebration</button></li>
+        <li><button type="button" data-chapter="roads" disabled>One Sky</button></li>
+      </ol></nav>
+      <span class="footer-count" id="chapter-count" aria-hidden="true">01 <span>/</span> 07</span>
+    </footer>
+  </div>
 </body>
 </html>
